@@ -23,7 +23,7 @@
     --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:60px}
   body{
     background:var(--ink);
     color:var(--paper);
@@ -265,8 +265,8 @@
   .secnav a:hover,.secnav a:focus-visible{color:var(--paper);border-bottom-color:var(--brass)}
   .section,.contact{scroll-margin-top:64px}
   @media (max-width:700px){
-    .secnav-inner{gap:22px;padding:0 18px}
-    .secnav a{font-size:12px;padding:14px 0}
+    .secnav-inner{gap:20px;padding:0 16px}
+    .secnav a{font-size:12.5px;padding:14px 0}
     .section,.contact{scroll-margin-top:56px}
   }
 
@@ -719,6 +719,28 @@
   } else {
     revealAll();
   }
+})();
+</script>
+
+<script>
+(function(){
+  function go(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    e.preventDefault();
+    var bar = document.querySelector('.secnav');
+    var off = (bar ? bar.getBoundingClientRect().height : 0) + 18;
+    var y = id === 'top' ? 0 : Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - off);
+    var sec = el.classList.contains('section') ? el : el.closest('.section');
+    if(sec) sec.classList.add('in');
+    window.scrollTo({top:y, behavior:'smooth'});
+    if(history.replaceState) history.replaceState(null, '', '#'+id);
+  }
+  document.addEventListener('click', go, true);
 })();
 </script>
 </body>
