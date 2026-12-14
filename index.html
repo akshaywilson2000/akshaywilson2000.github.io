@@ -140,8 +140,17 @@
   /* ================= PAGE BODY ================= */
   .page{position:relative;z-index:3;background:var(--ink)}
   .section{padding:110px 64px;border-top:1px solid var(--rule);max-width:1280px;margin:0 auto}
-  .s-label{font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--brass);margin-bottom:34px}
-  .s-label .n{opacity:.55;margin-right:1.1em}
+  .s-head{
+    font-family:"Fraunces", Georgia, serif;font-optical-sizing:auto;font-weight:400;
+    font-size:clamp(31px, 3.9vw, 56px);line-height:1.04;letter-spacing:-.012em;
+    font-variation-settings:"wght" 400, "SOFT" 60;color:var(--paper);max-width:900px;
+  }
+  .s-lead{
+    font-family:"Fraunces", Georgia, serif;font-optical-sizing:auto;
+    font-size:clamp(20px, 2.3vw, 31px);line-height:1.28;letter-spacing:-.005em;
+    font-variation-settings:"wght" 340, "SOFT" 70;color:var(--ink-soft);max-width:820px;margin-top:20px;
+  }
+  .section > .s-head + .case{padding-top:58px}
   h2{
     font-family:"Fraunces", Georgia, serif;font-optical-sizing:auto;font-weight:400;
     font-size:clamp(34px, 4.6vw, 62px);line-height:1.06;letter-spacing:-.01em;
@@ -281,7 +290,6 @@
     .analysis-actions .c-link { padding:14px 22px;font-size:12.5px;letter-spacing:.14em }
   }
 
-  .s-label-wide { letter-spacing:.18em }
 </style>
 <style id="variant-css">
  .layer{display:none!important}
@@ -355,14 +363,14 @@
 
     <!-- ============ ABOUT ============ -->
     <section class="section reveal" id="about">
-      <div class="s-label reveal">About me</div>
-      <h2>From advisory to running a business.</h2>
+      <h2 class="s-head reveal">About me</h2>
+      <p class="s-lead">From advisory to running a business.</p>
       <p class="bio">My experience spans consulting at Deloitte, founding and growing Food Box, and auditing US investment funds at KPMG. Building a business gave me first-hand experience of the decisions, trade-offs and execution behind the numbers. I'm building on that experience through the PGP in Technology and Business Management at Masters' Union and IIM Indore's PGCP in Capital Markets &amp; Investment Banking.</p>
     </section>
 
     <!-- ============ WORK ============ -->
     <section class="section" id="work">
-      <div class="s-label reveal">Experience</div>
+      <h2 class="s-head reveal">Experience</h2>
 
       <article class="case reveal" id="kpmg">
         <div class="case-head">
@@ -426,7 +434,7 @@
     </section>
 
     <section class="section reveal" id="analysis">
-      <div class="s-label reveal s-label-wide">Industry analysis &amp; financial model</div>
+      <h2 class="s-head reveal">Industry analysis &amp; financial model</h2>
 
       <article class="case reveal" id="ems">
         <div class="case-head">
@@ -461,8 +469,8 @@
     <!-- ============ EDUCATION ============ -->
 
     <section class="section reveal" id="education">
-      <div class="s-label">Education</div>
-      <h2>Chartered Accountant, and still studying.</h2>
+      <h2 class="s-head">Education</h2>
+      <p class="s-lead">Chartered Accountant, and still studying.</p>
       <div class="creds">
         <div class="cred">
           <div>
@@ -510,8 +518,8 @@
 
     <!-- ============ WINS ============ -->
     <section class="section reveal" id="wins">
-      <div class="s-label">Recognition</div>
-      <h2>Proof beyond the job.</h2>
+      <h2 class="s-head">Recognition</h2>
+      <p class="s-lead">Proof beyond the job.</p>
             <div class="win-feature">
         <div class="wf-kicker">Case competition &middot; IIT Guwahati</div>
         <div class="wt">Catalysis'T 2026, national winner</div>
@@ -543,8 +551,8 @@
 
     <!-- ============ BEYOND WORK ============ -->
     <section class="section reveal" id="beyond">
-      <div class="s-label">Beyond work</div>
-      <h2>National-level athlete.</h2>
+      <h2 class="s-head">Beyond work</h2>
+      <p class="s-lead">National-level athlete.</p>
       <p class="bio">Represented Saudi Arabia in national-level athletics competitions, specialising in the 400m and 800m track events. Awarded Best Athlete at the Al Khobar Annual Sports Meet across track and field events for two consecutive years.</p>
         <div class="club">
           <div class="club-kicker">Masters' Union</div>
