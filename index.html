@@ -33,7 +33,7 @@
   ::selection{background:var(--brass);color:var(--ink)}
 
   /* ================= LANDING (reference layout, own animation) ================= */
-  .hero{min-height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .hero{min-height:calc(100vh - 47px);position:relative;overflow:hidden;display:flex;flex-direction:column}
 
   /* top bar */
   .topbar{
@@ -43,7 +43,7 @@
   .brand{display:flex;align-items:center;gap:12px;color:var(--paper);text-decoration:none}
   .brand .box{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--rule-strong);font-size:11px;letter-spacing:.08em}
   .brand .name{font-family:"Google Sans", ui-sans-serif, system-ui, sans-serif;font-weight:600;font-size:16px;letter-spacing:0;text-transform:none}
-  .topnav{display:flex;gap:17px;margin-left:22px;white-space:nowrap}
+  .topnav{display:none}
   .topnav a{color:var(--ink-soft);text-decoration:none;transition:color .2s;white-space:nowrap}
   .topnav a:hover{color:var(--paper)}
   .top-meta{margin-left:auto;display:flex;align-items:center;gap:22px;color:var(--ink-soft)}
@@ -242,6 +242,34 @@
     50%{transform:translate(24px,-30px)} 75%{transform:translate(-14px,-18px)} 100%{transform:translate(0,0)}
   }
 
+  /* ================= STICKY SECTION BAR ================= */
+  .secnav{
+    position:sticky;top:0;z-index:70;
+    background:rgba(18,16,13,.94);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--rule);
+  }
+  .secnav-inner{
+    display:flex;align-items:stretch;gap:30px;
+    max-width:1280px;margin:0 auto;padding:0 64px;
+    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .secnav-inner::-webkit-scrollbar{display:none}
+  .secnav a{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.01em;
+    color:var(--ink-soft);text-decoration:none;white-space:nowrap;
+    padding:16px 0;border-bottom:1px solid transparent;
+    transition:color .2s, border-color .2s;
+  }
+  .secnav a:hover,.secnav a:focus-visible{color:var(--paper);border-bottom-color:var(--brass)}
+  .section,.contact{scroll-margin-top:64px}
+  @media (max-width:700px){
+    .secnav-inner{gap:22px;padding:0 18px}
+    .secnav a{font-size:12px;padding:14px 0}
+    .section,.contact{scroll-margin-top:56px}
+  }
+
   /* scroll reveal */
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.6,.2,1), transform .8s cubic-bezier(.2,.6,.2,1)}
   .reveal.in{opacity:1;transform:none}
@@ -301,6 +329,19 @@
  @media(max-width:900px){.stage{position:relative;width:100%;height:auto;aspect-ratio:4/5;margin:0;order:2}}</style>
 </head>
 <body>
+
+  <!-- ============ SECTION BAR ============ -->
+  <nav class="secnav" aria-label="Sections">
+    <div class="secnav-inner">
+      <a href="#about">About me</a>
+      <a href="#work">Experience</a>
+      <a href="#analysis">Industry analysis &amp; financial model</a>
+      <a href="#education">Education</a>
+      <a href="#wins">Recognition</a>
+      <a href="#beyond">Beyond work</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
 
   <!-- ============ LANDING ============ -->
   <section class="hero" id="top">
