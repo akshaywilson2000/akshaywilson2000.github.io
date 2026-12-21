@@ -146,15 +146,12 @@
       tag: "Cohort C7",
       desc: "Bringing consulting, capital markets and founder work together in the PGP in Technology & Business Management. Led the Business Club and co-founded Litt Up during this chapter.",
       highlights: [
-        "Business Club President",
-        "Co-founded Litt Up",
-        "National IIT and IIM case competition winner",
-        "Fraternity founding member"
+        "Co-founded Litt Up"
       ],
       figures: [
-        { v: "300+", k: "students at Business Club events" },
-        { v: "2", k: "national case competitions won, IIT and IIM" },
-        { v: "Founding", k: "member, Fraternity" }
+        { v: "President", k: "Business Club, Masters' Union" },
+        { v: "National winner", k: "IIT and IIM case competitions" },
+        { v: "Founding member", k: "Fraternity" }
       ],
       link: { label: "Explore Litt Up", href: "https://www.littup.in/" }
     },
