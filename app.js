@@ -178,7 +178,7 @@
       figures: [
         { v: "1st attempt", k: "CPT cleared" },
         { v: "1st attempt", k: "Inter, both groups" },
-        { v: "1/75", k: "Best Presenter in the batch" }
+        { v: "1/75", k: "Best Research paper presenter award in the batch" }
       ],
       link: null
     },
