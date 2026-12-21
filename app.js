@@ -132,6 +132,74 @@
     });
   }
 
+  /* ── education: milestone content ───────────────────────
+     One object per milestone, in the order the user lists them.
+     Adding his text later is a data edit here; the panel layout does not change.
+     figures: [{v:"88%", k:"caption"}] - leave [] to hide the figures row.
+     link:    {label:"...", href:"..."} - null to hide the link row.        */
+  var MILESTONES = [
+    {
+      mark: "Master's",
+      eyebrow: "Masters' Union, Gurugram",
+      title: "PGP in Technology & Business Management",
+      years: "2026 \u2013 present",
+      tag: "Cohort C7",
+      desc: "Bringing consulting, capital markets and founder work together in the PGP in Technology & Business Management. Led the Business Club and co-founded Litt Up during this chapter.",
+      highlights: [
+        "Business Club President",
+        "Co-founded Litt Up",
+        "National IIT and IIM case competition winner",
+        "Fraternity founding member"
+      ],
+      figures: [],
+      link: { label: "Explore Litt Up", href: "https://www.littup.in/" }
+    },
+    {
+      mark: "IIM",
+      eyebrow: "IIM Indore",
+      title: "PGCP in Capital Markets & Investment Banking",
+      years: "2026 \u2013 present",
+      tag: "Delivered with TimesPro",
+      desc: "Executive programme in capital markets and investment banking.",
+      highlights: [],
+      figures: [],
+      link: null
+    },
+    {
+      mark: "CA",
+      eyebrow: "Institute of Chartered Accountants of India",
+      title: "Chartered Accountant",
+      years: "2018 \u2013 2025",
+      tag: "ICAI",
+      desc: "Qualified as a Chartered Accountant, the foundation for the consulting and founder work that followed.",
+      highlights: [],
+      figures: [],
+      link: null
+    },
+    {
+      mark: "CS",
+      eyebrow: "Institute of Company Secretaries of India",
+      title: "Company Secretary, Level 1",
+      years: "2020",
+      tag: "ICSI",
+      desc: "Cleared Level 1 of the Company Secretary programme.",
+      highlights: [],
+      figures: [],
+      link: null
+    },
+    {
+      mark: "B.Com",
+      eyebrow: "University of Madras",
+      title: "B.Com, Finance",
+      years: "2019 \u2013 2022",
+      tag: "First class with distinction",
+      desc: "First class with distinction, 88%.",
+      highlights: [],
+      figures: [{ v: "88%", k: "First class with distinction" }],
+      link: null
+    }
+  ];
+
   /* ── education: milestone timeline ──────────────────────── */
   var tl = document.querySelector('[data-timeline]');
   if (tl) {
@@ -141,11 +209,86 @@
     var prevBtn = tl.querySelector('[data-tl-prev]');
     var nextBtn = tl.querySelector('[data-tl-next]');
     var countEl = tl.querySelector('[data-tl-count]');
-    var detailEl = tl.querySelector('[data-tl-detail]');
+    var panel = document.querySelector('[data-tl-panel]');
+    var pEl = {
+      eyebrow: panel && panel.querySelector('[data-tlp-eyebrow]'),
+      chip: panel && panel.querySelector('[data-tlp-chip]'),
+      title: panel && panel.querySelector('[data-tlp-title]'),
+      years: panel && panel.querySelector('[data-tlp-years]'),
+      tag: panel && panel.querySelector('[data-tlp-tag]'),
+      link: panel && panel.querySelector('[data-tlp-link]'),
+      linkLabel: panel && panel.querySelector('[data-tlp-link-label]'),
+      desc: panel && panel.querySelector('[data-tlp-desc]'),
+      list: panel && panel.querySelector('[data-tlp-list]'),
+      figs: panel && panel.querySelector('[data-tlp-figs]'),
+      ghost: panel && panel.querySelector('[data-tlp-ghost]')
+    };
     var active = -1;
     var suppressClick = false;
 
     function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+    function renderPanel(i) {
+      var d = MILESTONES[i];
+      if (!panel || !d) return;
+      if (pEl.eyebrow) pEl.eyebrow.textContent = d.eyebrow;
+      if (pEl.chip) pEl.chip.textContent = d.mark;
+      if (pEl.title) pEl.title.textContent = d.title;
+      if (pEl.years) pEl.years.textContent = d.years;
+      if (pEl.tag) pEl.tag.textContent = d.tag || '';
+      if (pEl.desc) pEl.desc.textContent = d.desc || '';
+      if (pEl.ghost) pEl.ghost.textContent = pad(i + 1);
+      if (pEl.link) {
+        if (d.link && d.link.href) {
+          pEl.link.href = d.link.href;
+          pEl.link.target = '_blank';
+          pEl.link.rel = 'noopener';
+          if (pEl.linkLabel) pEl.linkLabel.textContent = d.link.label || '';
+          pEl.link.hidden = false;
+        } else {
+          pEl.link.hidden = true;
+          pEl.link.removeAttribute('href');
+          pEl.link.removeAttribute('target');
+          pEl.link.removeAttribute('rel');
+        }
+      }
+      if (pEl.list) {
+        var hl = d.highlights || [];
+        pEl.list.textContent = '';
+        hl.forEach(function (h) {
+          var li = document.createElement('li');
+          li.textContent = h;
+          pEl.list.appendChild(li);
+        });
+        pEl.list.hidden = hl.length === 0;
+      }
+      if (pEl.figs) {
+        var figs = d.figures || [];
+        pEl.figs.textContent = '';
+        figs.forEach(function (f) {
+          var cell = document.createElement('div');
+          cell.className = 'tlp-fig';
+          var v = document.createElement('b');
+          v.textContent = f.v;
+          var k = document.createElement('span');
+          k.textContent = f.k;
+          cell.appendChild(v);
+          cell.appendChild(k);
+          pEl.figs.appendChild(cell);
+        });
+        pEl.figs.hidden = figs.length === 0;
+        if (figs.length) {
+          pEl.figs.style.gridTemplateColumns = 'repeat(' + figs.length + ',minmax(0,1fr))';
+          pEl.figs.style.maxWidth = (figs.length === 1 ? 220 : figs.length === 2 ? 420 : 620) + 'px';
+        } else {
+          pEl.figs.style.gridTemplateColumns = '';
+          pEl.figs.style.maxWidth = '';
+        }
+      }
+      panel.classList.remove('is-in');
+      void panel.offsetWidth;
+      panel.classList.add('is-in');
+    }
 
     function select(i, scroll) {
       i = Math.max(0, Math.min(items.length - 1, i));
@@ -155,7 +298,7 @@
         else it.removeAttribute('aria-current');
       });
       if (countEl) countEl.textContent = pad(i + 1);
-      if (detailEl) detailEl.textContent = items[i].getAttribute('data-desc') || '';
+      renderPanel(i);
       if (prevBtn) prevBtn.disabled = (i === 0);
       if (nextBtn) nextBtn.disabled = (i === items.length - 1);
       if (scroll) {
