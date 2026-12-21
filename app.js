@@ -372,4 +372,29 @@
 
     select(0, false);
   }
+  /* ── theme toggle ───────────────────────────────────────── */
+  var themeBtn = document.getElementById('themeToggle');
+  var rootEl = document.documentElement;
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(mode) {
+    if (mode === 'light') rootEl.setAttribute('data-theme', 'light');
+    else rootEl.removeAttribute('data-theme');
+    if (themeBtn) {
+      var label = mode === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+      themeBtn.setAttribute('aria-pressed', mode === 'light' ? 'true' : 'false');
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.setAttribute('title', label);
+    }
+    if (metaTheme) metaTheme.setAttribute('content', mode === 'light' ? '#f2ece2' : '#000000');
+  }
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem('aw-theme'); } catch (e) { savedTheme = null; }
+  applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = rootEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try { localStorage.setItem('aw-theme', next); } catch (e) {}
+    });
+  }
 })();
