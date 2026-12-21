@@ -145,9 +145,7 @@
       years: "2026 \u2013 present",
       tag: "Cohort C7",
       desc: "Bringing consulting, capital markets and founder work together in the PGP in Technology & Business Management. Led the Business Club and co-founded Litt Up during this chapter.",
-      highlights: [
-        "Co-founded Litt Up"
-      ],
+      highlights: [],
       figures: [
         { v: "President", k: "Business Club, Masters' Union" },
         { v: "National winner", k: "IIT and IIM case competitions" },
