@@ -159,7 +159,7 @@
       eyebrow: "IIM Indore",
       title: "PGCP in Capital Markets & Investment Banking",
       years: "2026 \u2013 present",
-      tag: "Delivered with TimesPro",
+      tag: null,
       desc: "Twelve months of executive education at IIM Indore in capital markets and investment banking, with financial modelling as a core module and an on-campus component, and lifetime Alumni status at IIM Indore.",
       highlights: [
         "Selected for the IIM Indore PGCP"
@@ -237,7 +237,7 @@
       if (pEl.chip) pEl.chip.textContent = d.mark;
       if (pEl.title) pEl.title.textContent = d.title;
       if (pEl.years) pEl.years.textContent = d.years;
-      if (pEl.tag) pEl.tag.textContent = d.tag || '';
+      if (pEl.tag) { pEl.tag.textContent = d.tag || ''; pEl.tag.hidden = !d.tag; }
       if (pEl.desc) pEl.desc.textContent = d.desc || '';
       if (pEl.ghost) pEl.ghost.textContent = pad(i + 1);
       if (pEl.link) {
