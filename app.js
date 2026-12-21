@@ -173,7 +173,7 @@
       title: "Chartered Accountant",
       years: "2018 \u2013 2025",
       tag: "ICAI",
-      desc: "Chartered Accountancy at ICAI, secured best speaker award. Built a strong foundation in financial modelling, corporate finance, accounting, and strategic financial analysis.",
+      desc: "Chartered Accountancy at ICAI, secured the Best Research paper presenter award in the batch. Built a strong foundation in financial modelling, corporate finance, accounting, and strategic financial analysis.",
       highlights: [],
       figures: [
         { v: "1st attempt", k: "CPT cleared" },
