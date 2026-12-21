@@ -173,9 +173,13 @@
       title: "Chartered Accountant",
       years: "2018 \u2013 2025",
       tag: "ICAI",
-      desc: "Qualified as a Chartered Accountant, the foundation for the consulting and founder work that followed.",
+      desc: "Chartered Accountancy at ICAI, secured best speaker award. Built a strong foundation in financial modelling, corporate finance, accounting, and strategic financial analysis.",
       highlights: [],
-      figures: [],
+      figures: [
+        { v: "1st attempt", k: "CPT cleared" },
+        { v: "1st attempt", k: "Inter, both groups" },
+        { v: "1/75", k: "Best Presenter in the batch" }
+      ],
       link: null
     },
     {

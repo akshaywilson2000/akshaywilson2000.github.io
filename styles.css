@@ -461,7 +461,8 @@ h1 .ln{display:block}
 .tlp-fig b{display:block;font-family:var(--font-display);font-size:clamp(26px,3vw,38px);line-height:1;letter-spacing:.02em;color:var(--bone);font-weight:400}
 .tlp-fig span{display:block;margin-top:8px;font-size:9.5px;text-transform:uppercase;letter-spacing:.13em;color:var(--taupe-dim);line-height:1.55}
 @media(max-width:700px){
-  .tlp-figs{grid-template-columns:1fr 1fr;max-width:none}
+  .tlp-figs{max-width:none;gap:10px}
+  .tlp-fig b{font-size:20px}
   .tlp-title{max-width:16ch}
   .tlp-list{margin-top:12px;gap:5px}
   .tlp-list li{padding-left:16px;font-size:13px;line-height:1.45}
