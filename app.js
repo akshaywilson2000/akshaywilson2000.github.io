@@ -160,8 +160,10 @@
       title: "PGCP in Capital Markets & Investment Banking",
       years: "2026 \u2013 present",
       tag: "Delivered with TimesPro",
-      desc: "Executive programme in capital markets and investment banking.",
-      highlights: [],
+      desc: "Twelve months of executive education at IIM Indore in capital markets and investment banking, with financial modelling as a core module and an on-campus component, and lifetime Alumni status at IIM Indore.",
+      highlights: [
+        "Selected for the IIM Indore PGCP"
+      ],
       figures: [],
       link: null
     },
