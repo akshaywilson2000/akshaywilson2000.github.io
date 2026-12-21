@@ -151,7 +151,11 @@
         "National IIT and IIM case competition winner",
         "Fraternity founding member"
       ],
-      figures: [],
+      figures: [
+        { v: "300+", k: "students at Business Club events" },
+        { v: "2", k: "national case competitions won, IIT and IIM" },
+        { v: "Founding", k: "member, Fraternity" }
+      ],
       link: { label: "Explore Litt Up", href: "https://www.littup.in/" }
     },
     {
