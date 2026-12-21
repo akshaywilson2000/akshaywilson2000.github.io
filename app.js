@@ -188,7 +188,7 @@
       title: "Company Secretary, Level 1",
       years: "2020",
       tag: "ICSI",
-      desc: "Cleared Level 1 of the Company Secretary programme.",
+      desc: "Building on my foundation in finance, I developed an interest in the legal and regulatory side of business, which led me to pursue and clear Level 1 of the Company Secretary programme.",
       highlights: [],
       figures: [],
       link: null
