@@ -264,22 +264,36 @@ h1 .ln{display:block}
 .metrics span{display:block;margin-top:6px;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--taupe-dim);line-height:1.5}
 
 /* ── industry analysis ───────────────────────────────────── */
-.analysis{
-  display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(26px,3.6vw,48px);
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.2vw,28px)}
+.note{
+  display:flex;flex-direction:column;
   border:1px solid var(--rule);border-radius:var(--radius);
   background:linear-gradient(180deg,var(--surface-2),var(--surface-1));
-  padding:clamp(24px,3vw,42px);
+  padding:clamp(22px,2.4vw,32px);
+  transition:border-color .3s var(--ease);
 }
-.analysis-copy p{font-size:14.5px;line-height:1.75;color:var(--bone-dim)}
-.analysis-copy p + p{margin-top:12px}
-.analysis-fig{display:flex;flex-direction:column;gap:14px}
+.note:hover{border-color:#3a3227}
+.note-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.note-num{font-family:var(--font-display);font-size:13px;letter-spacing:.12em;color:var(--gold)}
+.note-tag{font-size:9.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--taupe-dim)}
+.note h3{font-family:var(--font-display);font-weight:400;font-size:clamp(21px,2.1vw,29px);line-height:1.03;letter-spacing:.01em;color:var(--bone)}
+.note p{margin-top:12px;font-size:14px;line-height:1.75;color:var(--bone-dim)}
+.note-metrics{display:grid;gap:0;margin-top:20px;border-top:1px solid var(--rule)}
+.note-metrics > div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.note-metrics b{font-family:var(--font-display);font-size:19px;font-weight:400;line-height:1.1;color:var(--bone);white-space:nowrap}
+.note-metrics span{font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--taupe-dim);text-align:right;line-height:1.45}
+.note-fig{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.note-fig figcaption{font-size:11.5px;line-height:1.75;color:var(--taupe-dim)}
+.note-actions{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;gap:10px}
 .fig-frame{
   border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#fff;
   padding:10px;
 }
-.fig-frame img{width:100%;height:auto}
-.analysis-fig figcaption{font-size:11.5px;line-height:1.75;color:var(--taupe-dim)}
+.fig-frame img{width:100%;height:auto;display:block}
 .disclaimer{margin-top:18px;font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--taupe-dim)}
+@media(max-width:1000px){
+  .notes{grid-template-columns:1fr}
+}
 
 /* ── education ───────────────────────────────────────────── */
 .edu-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
@@ -435,7 +449,6 @@ h1 .ln{display:block}
   .stat:nth-child(3),.stat:nth-child(4){border-top:1px solid var(--rule)}
   .about-body{grid-template-columns:1fr}
   .role{grid-template-columns:1fr;gap:22px}
-  .analysis{grid-template-columns:1fr}
   .win{grid-template-columns:1fr}
   .win-photos img{min-height:210px}
   .beyond-grid{grid-template-columns:1fr}
